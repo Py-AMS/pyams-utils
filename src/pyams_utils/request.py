@@ -153,9 +153,9 @@ INTERNAL_USER_ID = 'system:internal'
 
 class PyAMSInternalRequest(PyAMSRequest):
     """PyAMS internal request"""
-    
+
     principal_id = INTERNAL_USER_ID
-    
+
 
 def get_request(raise_exception=True):
     """Get current request
