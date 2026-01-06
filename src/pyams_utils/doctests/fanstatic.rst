@@ -6,6 +6,9 @@ PyAMS fanstatic module
 PyAMS provides a few helpers to declare external resources as standard Fanstatic resources,
 or to add custom "data" attributes to a given resource:
 
+    >>> from pyramid.testing import setUp, tearDown
+    >>> config = setUp(hook_zca=True)
+
     >>> from fanstatic import Library, Injector, get_needed
     >>> from fanstatic.core import set_resource_file_existence_checking
 
@@ -124,3 +127,25 @@ The extension doesn't return anything, but include the resource into needed ones
     >>> response = request.get_response(app)
     >>> print(response.body.decode())
     <html><head><script type="text/javascript" src="/fanstatic/foo/x1.js"></script></head><body></body></html>
+
+
+Manual inclusion of Fanstatic resources
+---------------------------------------
+
+It's sometimes necessary to inject Fanstatic resources into an already existing HTML content, for example to
+create an HTML email message. PyAMS provides an helper function for this:
+
+    >>> from pyams_utils.fanstatic import inject_resources
+
+    >>> def app():
+    ...     needed = get_needed()
+    ...     needed.need(x1_css)
+    ...     return b'<html><head></head><body></body></html>'
+
+    >>> from pyams_utils.request import create_request
+
+    >>> request = create_request()
+    >>> inject_resources(request, config.registry, app)
+    '<html><head><link rel="stylesheet" data-test-value="nested" type="text/css" href="http://localhost/fanstatic/foo/a.css" /></head><body></body></html>'
+
+    >>> tearDown()
