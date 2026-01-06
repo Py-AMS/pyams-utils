@@ -178,6 +178,37 @@ def query_request():
         return None
 
 
+def create_request(path='/', environ=None, base_url=None, headers=None,
+                   POST=None, registry=None, principal_id=None, **kwargs):
+    """Create a new request"""
+    if registry is None:
+        registry = get_current_registry()
+    if principal_id == INTERNAL_USER_ID:
+        factory = PyAMSInternalRequest
+    else:
+        factory = registry.queryUtility(IRequestFactory)
+        if factory is None:
+            factory = PyAMSRequest
+    root = kwargs.pop('root', None)
+    context = kwargs.pop('context', None)
+    view_name = kwargs.pop('view_name', '')
+    request = factory.blank(path, environ, base_url, headers, POST, **kwargs)
+    request.registry = registry  # pylint: disable=attribute-defined-outside-init
+    request.root = root
+    request.context = context
+    request.view_name = view_name
+    request.annotations = get_annotations(request)
+    if principal_id is not None:
+        try:
+            # pylint: disable=import-outside-toplevel
+            from pyams_security.utility import get_principal
+        except ImportError:
+            pass
+        else:
+            request.principal = get_principal(request, principal_id)
+    return request
+
+
 # pylint: disable=invalid-name,too-many-arguments,attribute-defined-outside-init
 def check_request(path='/', environ=None, base_url=None, headers=None,
                   POST=None, registry=None, principal_id=None, **kwargs):
@@ -185,26 +216,8 @@ def check_request(path='/', environ=None, base_url=None, headers=None,
     try:
         return get_request()
     except MissingRequestError:
-        if registry is None:
-            registry = get_current_registry()
-        if principal_id == INTERNAL_USER_ID:
-            factory = PyAMSInternalRequest
-        else:
-            factory = registry.queryUtility(IRequestFactory)
-            if factory is None:
-                factory = PyAMSRequest
-        request = factory.blank(path, environ, base_url, headers, POST, **kwargs)
-        request.registry = registry  # pylint: disable=attribute-defined-outside-init
-        request.context = kwargs.get('context', None)
-        if principal_id is not None:
-            try:
-                # pylint: disable=import-outside-toplevel
-                from pyams_security.utility import get_principal
-            except ImportError:
-                pass
-            else:
-                request.principal = get_principal(request, principal_id)
-        return request
+        return create_request(path, environ, base_url, headers, POST, registry, principal_id,
+                              **kwargs)
 
 
 def copy_request(request):
@@ -215,6 +228,7 @@ def copy_request(request):
         registry = get_current_registry()
         request.registry = registry
     request.root = root
+    request.annotations = get_annotations(request)
     return request
 
 
@@ -224,7 +238,7 @@ def get_annotations(request):
     This function is automatically defined as a custom request method on package include.
     """
     alsoProvides(request, IAttributeAnnotatable)
-    return IAnnotations(request)
+    return IAnnotations(request, None)
 
 
 def get_debug(request):  # pylint: disable=unused-argument
