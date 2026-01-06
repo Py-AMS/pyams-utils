@@ -101,6 +101,20 @@ class ExternalResource(Resource):
         return ''
 
 
+class IncludedResource(Resource):
+    """Fanstatic included resource"""
+
+    def render(self, library_url):
+        """Render resource tag"""
+        with open(self.fullpath(), 'r') as file:
+            content = file.read()
+            if self.ext == '.css':
+                return f'<style>{content}</style>'
+            if self.ext == '.js':
+                return f'<script type="text/javascript">{content}</script>'
+            return ''
+
+
 def get_resource_path(resource, signature='--static--', versioning=True):
     """Get path for given resource"""
     if isinstance(resource, ExternalResource):
