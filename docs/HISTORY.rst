@@ -2,6 +2,14 @@
 Changelog
 =========
 
+2.8.0
+-----
+ - added monitoring interfaces and REST API
+ - added Fanstatic "IncludedResource" class to include a CSS or JS resource directly into HTML content
+ - added Fanstatic helper to inject resources into an existing HTML content generated outside of a request/response
+ - updated create_request/check_request helpers
+ - updated doctests to include Swagger package
+
 2.7.7
 -----
  - added argument to disable automatic conversion to GMT in date parser

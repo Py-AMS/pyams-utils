@@ -24,7 +24,7 @@ DOCS = os.path.join(os.path.dirname(__file__),
 README = os.path.join(DOCS, 'README.rst')
 HISTORY = os.path.join(DOCS, 'HISTORY.rst')
 
-version = '2.7.7'
+version = '2.8.0'
 long_description = open(README).read() + '\n\n' + open(HISTORY).read()
 
 tests_require = [
@@ -70,6 +70,7 @@ setup(name='pyams_utils',
           'beaker',
           'chameleon',
           'colander',
+          'cornice',
           'cornice_swagger',
           'docutils',
           'fanstatic',
