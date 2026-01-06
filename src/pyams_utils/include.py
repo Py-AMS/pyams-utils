@@ -28,6 +28,7 @@ import pyams_utils
 from pyams_utils.container import ParentSelector
 from pyams_utils.context import ContextSelector
 from pyams_utils.i18n import set_locales
+from pyams_utils.interfaces.monitor import MONITOR_API_PATH, MONITOR_API_ROUTE
 from pyams_utils.request import RequestSelector, get_annotations, get_debug, get_display_context
 from pyams_utils.tales import ExtensionExpr
 from pyams_utils.traversing import NamespaceTraverser
@@ -63,6 +64,11 @@ def include_package(config):
     config.add_subscriber_predicate('context_selector', ContextSelector)
     config.add_subscriber_predicate('parent_selector', ParentSelector)
     config.add_subscriber_predicate('request_selector', RequestSelector)
+
+    # add new API routes
+    config.add_route(MONITOR_API_ROUTE,
+                     config.registry.settings.get(f'{MONITOR_API_ROUTE}_route.path',
+                                                  MONITOR_API_PATH))
 
     # load components into registry
     config.registry.registerAdapter(AttributeAnnotations, (IAttributeAnnotatable, ), IAnnotations)
