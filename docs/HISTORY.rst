@@ -2,6 +2,10 @@
 Changelog
 =========
 
+2.8.2
+-----
+ - removed CORS headers checkers (imported from PyAMS_security)
+
 2.8.1
 -----
  - updated package dependencies
