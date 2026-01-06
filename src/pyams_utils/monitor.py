@@ -16,7 +16,6 @@ from cornice.validators import colander_validator
 from pyramid.httpexceptions import HTTPOk
 from zope.schema.fieldproperty import FieldProperty
 
-from pyams_security.rest import check_cors_origin, set_cors_headers
 from pyams_utils.factory import create_object, factory_config
 from pyams_utils.interfaces.monitor import EXTENSION_STATUS, IMonitorExtension, IMonitorExtensionStatus, \
     MONITOR_API_ROUTE, MONITOR_STATUS
@@ -61,7 +60,7 @@ monitor_service = Service(name=MONITOR_API_ROUTE,
                           description="Application monitor service")
 
 
-@monitor_service.options(validators=(check_cors_origin, set_cors_headers))
+@monitor_service.options(validators=())
 def monitor_options(request):
     """Monitor service options"""
     return ''
@@ -103,7 +102,7 @@ monitor_get_responses = rest_responses.copy()
 monitor_get_responses[HTTPOk.code] = MonitorGetterResponse(description="Monitor data")
 
 
-@monitor_service.get(validators=(check_cors_origin, colander_validator, set_cors_headers),
+@monitor_service.get(validators=(colander_validator),
                      response_schemas=monitor_get_responses)
 def get_monitor_data(request):
     """Get monitor data"""
