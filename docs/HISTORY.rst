@@ -2,6 +2,10 @@
 Changelog
 =========
 
+2.8.1
+-----
+ - updated package dependencies
+
 2.8.0
 -----
  - added monitoring interfaces and REST API
