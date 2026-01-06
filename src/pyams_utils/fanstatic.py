@@ -18,15 +18,19 @@ It includes several TALES extensions which can be used to include resources from
 template, or to get path of a given resources from a template.
 """
 
+import fanstatic
 from fanstatic import Resource
 from fanstatic.core import NeededResources, render_css, set_resource_file_existence_checking
+from fanstatic.injector import TopBottomInjector
+from pyramid.interfaces import IResponse
 from pyramid.path import DottedNameResolver
+from pyramid.threadlocal import RequestContext
+from pyramid_fanstatic import fanstatic_config
 from zope.interface import Interface
 
 from pyams_utils.adapter import ContextRequestViewAdapter, adapter_config
 from pyams_utils.data import format_data
 from pyams_utils.interfaces.tales import ITALESExtension
-
 
 __docformat__ = 'restructuredtext'
 
@@ -178,3 +182,23 @@ class FanstaticNeededResourceTalesExtension(ContextRequestViewAdapter):
         resource = getattr(module, resource_name)
         resource.need()
         return ''
+
+
+def inject_resources(request, registry, handler):
+    """Inject Fanstatic resources into the given response"""
+    settings = registry.settings.copy()
+    config = fanstatic_config(settings)
+    config.pop('use_application_uri', None)
+    config.pop('injector', None)
+    injector = TopBottomInjector(config)
+    with RequestContext(request):
+        try:
+            needed = fanstatic.init_needed(**config)
+            needed.set_base_url(request.application_url)
+            request.environ[fanstatic.NEEDED] = needed
+            response = handler() if callable(handler) else handler
+            body = response.body if IResponse.providedBy(response) else response
+            result = injector(body, needed, request, response)
+        finally:
+            fanstatic.del_needed()
+    return result.decode() if isinstance(result, bytes) else result
