@@ -78,6 +78,52 @@ def get_text_start(text, length, maxlen=0):
     return text
 
 
+def get_first_phrase(text, min_length=50):
+    """Get first sentence of given text
+    
+    >>> from pyams_utils.text import get_first_phrase
+
+    >>> get_first_phrase(None)
+    ''
+    >>> get_first_phrase('')
+    ''
+    >>> get_first_phrase('A short string')
+    'A short string'
+    >>> get_first_phrase('This elegant string can have a little more than 50 characters')
+    'This elegant string can have a little more than 50 characters'
+    >>> get_first_phrase('This elegant string can have a little more than 50 characters', 10)
+    'This elegant string can have a little more than 50 characters'
+    >>> get_first_phrase('This is a short phrase. Maybe sufficient?')
+    'This is a short phrase. Maybe sufficient?'
+    >>> get_first_phrase('This is a short phrase. Maybe sufficient?', 10)
+    'This is a short phrase.'
+    """
+    if not text:
+        return ''
+    result = ''
+    sentences = re.findall(r'[^.!?]*[.!?]', text)
+    if not sentences:
+        return text
+    while sentences and len(result) < min_length:
+        result += sentences.pop(0) + ' '
+    return result.strip()
+
+
+@adapter_config(name='phrase',
+                required=(Interface, Interface, Interface),
+                provides=ITALESExtension)
+class FirstPhraseTalesExtension(ContextRequestViewAdapter):
+    """extension:phrase(value, min_length) TALES expression
+    
+    This expression can be used to get the first sentence of a given text.
+    """
+
+    @staticmethod
+    def render(value, min_length=50):
+        """Render TALES extension"""
+        return get_first_phrase(value, min_length)
+
+
 def get_text_parts(text, *parts, sep=' '):
     """Get parts of given text separated with given separator
 
