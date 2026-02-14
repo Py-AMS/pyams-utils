@@ -191,11 +191,13 @@ def create_request(path='/', environ=None, base_url=None, headers=None,
             factory = PyAMSRequest
     root = kwargs.pop('root', None)
     context = kwargs.pop('context', None)
+    display_context = kwargs.pop('display_context', None)
     view_name = kwargs.pop('view_name', '')
     request = factory.blank(path, environ, base_url, headers, POST, **kwargs)
     request.registry = registry  # pylint: disable=attribute-defined-outside-init
     request.root = root
     request.context = context
+    request.display_context = context if display_context is None else display_context
     request.view_name = view_name
     request.annotations = get_annotations(request)
     if principal_id is not None:
