@@ -190,6 +190,7 @@ def inject_resources(request, registry, handler):
     config = fanstatic_config(settings)
     config.pop('use_application_uri', None)
     config.pop('injector', None)
+    config['bottom'] = False
     injector = TopBottomInjector(config)
     with RequestContext(request):
         try:
