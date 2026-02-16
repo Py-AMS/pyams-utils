@@ -2,6 +2,12 @@
 Changelog
 =========
 
+2.9.0
+-----
+ - added new "phrase" TALES extension to extract first phrases of a given text
+ - added optional "display_context" argument to custom request factory
+ - force injected Fanstatic resources to top page
+
 2.8.2
 -----
  - removed CORS headers checkers (imported from PyAMS_security)
