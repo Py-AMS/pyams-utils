@@ -30,3 +30,11 @@ class IPathElements(Interface):
     parents = List(title="Element parents",
                    description="Internal IDs of parents objects",
                    value_type=Int())
+
+
+class IExtensionTraverser(Interface):
+    """Namespace traverser interface"""
+    
+    def traverse(self, path):
+        """Traverse a given name"""
+
