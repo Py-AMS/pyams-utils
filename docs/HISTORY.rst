@@ -2,6 +2,11 @@
 Changelog
 =========
 
+2.10.0
+------
+ - updated namespace traverser to be able to create views on other views, and to add traversing extensions
+   support
+
 2.9.0
 -----
  - added new "phrase" TALES extension to extract first phrases of a given text
