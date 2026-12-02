@@ -2,6 +2,14 @@
 Changelog
 =========
 
+3.0.2
+-----
+ - updated Gitlab-CI rules
+
+3.0.1
+-----
+ - updated Gitlab-CI rules
+
 3.0.0
 -----
  - added support for Python 3.13, 3.14 and 3.15 (3.13 is still the development platform)

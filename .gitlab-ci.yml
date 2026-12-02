@@ -119,7 +119,9 @@ sonarcloud:
 package:
     stage: dist
     image: python:3.13
-    needs: []
+    needs:
+        - job: test-python
+          artifacts: false
     script:
         - python -m pip install --upgrade pip
         - pip install build twine
