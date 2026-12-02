@@ -2,6 +2,11 @@
 Changelog
 =========
 
+3.0.0
+-----
+ - added support for Python 3.13, 3.14 and 3.15 (3.13 is still the development platform)
+ - prepared for ZMI migration to MyAMS v3
+
 2.9.0
 -----
  - added new "phrase" TALES extension to extract first phrases of a given text

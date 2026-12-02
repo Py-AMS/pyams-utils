@@ -1,0 +1,114 @@
+#
+# Copyright (c) 2015-2019 Thierry Florac <tflorac AT ulthar.net>
+# All Rights Reserved.
+#
+# This software is subject to the provisions of the Zope Public License,
+# Version 2.1 (ZPL).  A copy of the ZPL should accompany this distribution.
+# THIS SOFTWARE IS PROVIDED "AS IS" AND ANY AND ALL EXPRESS OR IMPLIED
+# WARRANTIES ARE DISCLAIMED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+# WARRANTIES OF TITLE, MERCHANTABILITY, AGAINST INFRINGEMENT, AND FITNESS
+# FOR A PARTICULAR PURPOSE.
+#
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyams_utils"
+dynamic = ["version"]
+description = "PyAMS generic utility package"
+readme = {file = "docs/README.rst", content-type = "text/x-rst"}
+license = {text = "ZPL"}
+authors = [
+    {name = "Thierry Florac", email = "tflorac@ulthar.net"},
+]
+keywords = ["Pyramid", "PyAMS"]
+classifiers = [
+    "License :: OSI Approved :: Zope Public License",
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python",
+    "Framework :: Pyramid",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "BTrees",
+    "ZEO",
+    "ZODB",
+    "babel",
+    "beaker",
+    "chameleon",
+    "colander",
+    "cornice",
+    "cornice_swagger",
+    "docutils",
+    "fanstatic",
+    "httplib2",
+    "legacy-cgi; python_version >= '3.13'",
+    "lxml",
+    "markdown",
+    "persistent",
+    "pygments",
+    "pyramid >= 2.0.0",
+    "pyramid_fanstatic",
+    "pyramid_rpc",
+    "pyramid_zodbconn",
+    "pysocks",
+    "pytz",
+    "transaction",
+    "venusian",
+    "zope.annotation",
+    "zope.component",
+    "zope.container",
+    "zope.contentprovider",
+    "zope.copy",
+    "zope.dublincore",
+    "zope.interface",
+    "zope.intid",
+    "zope.keyreference",
+    "zope.lifecycleevent",
+    "zope.location",
+    "zope.schema",
+    "zope.traversing",
+]
+
+[project.optional-dependencies]
+test = [
+    "pyramid_chameleon",
+    "pyramid_zcml",
+    "zope.site",
+]
+
+[project.urls]
+Homepage = "https://pyams.readthedocs.io"
+
+[tool.hatch.build.targets.wheel]
+sources = ["src"]
+packages = ["src/pyams_utils"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/",
+    "docs/",
+    "MANIFEST.in",
+]
+
+[tool.hatch.build]
+include = [
+    "*.zcml",
+    "*.txt",
+    "*.pt",
+    "*.pot",
+    "*.po",
+    "*.mo",
+    "*.png",
+    "*.gif",
+    "*.jpeg",
+    "*.jpg",
+    "*.css",
+    "*.js",
+]
+
+[tool.hatch.version]
+source = "vcs"
