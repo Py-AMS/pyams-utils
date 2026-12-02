@@ -91,10 +91,10 @@ class XMLRPCCookieAuthTransport(xmlrpc.client.Transport):
         """Override the send_host hook to also send authentication info"""
         if (self.cookies is not None) and (len(self.cookies) > 0):
             for cookie in self.cookies:
-                connection.putheader('Cookie', '%s=%s' % (cookie.name, cookie.value))
+                connection.putheader('Cookie', f'{cookie.name}={cookie.value}')
         elif self.credentials:
-            creds = base64.encodebytes(("%s:%s" % self.credentials).encode()).strip().decode()
-            auth = 'Basic %s' % creds
+            creds = base64.encodebytes(f"{self.credentials[0]}:{self.credentials[1]}".encode()).strip().decode()
+            auth = f'Basic {creds}'
             connection.putheader('Authorization', auth)
 
     @staticmethod
@@ -140,7 +140,7 @@ class XMLRPCCookieAuthTransport(xmlrpc.client.Transport):
         response = connection.getresponse()
         # extract cookies from response headers
         if self.cookies is not None:
-            crequest = XMLRPCCookieAuthTransport.CookieRequest('http://%s/' % host)
+            crequest = XMLRPCCookieAuthTransport.CookieRequest(f'http://{host}/')
             cresponse = XMLRPCCookieAuthTransport.CookieResponse(response)
             for cookie in self.cookies.make_cookies(cresponse, crequest):
                 if cookie.name.startswith('Set-Cookie'):

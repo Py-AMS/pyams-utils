@@ -22,7 +22,6 @@ import sys
 from contextlib import contextmanager
 from io import StringIO
 
-
 __docformat__ = 'restructuredtext'
 
 from pyams_utils.factory import is_interface

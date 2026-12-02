@@ -217,7 +217,8 @@ class utility_config:  # pylint: disable=invalid-name
                     provided = provided[0]
                 else:
                     raise TypeError("Missing 'provides' argument")
-            if isclass(obj) and not provided.implementedBy(obj):
+            if isclass(obj) and not provided.implementedBy(obj) and \
+                    settings.get('force_implements', True):
                 classImplements(obj, provided)
 
             LOGGER.debug(f"Registering utility {str(component) if component else str(factory)} "

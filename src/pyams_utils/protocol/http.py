@@ -51,13 +51,8 @@ class ProxyInfo(Persistent):
             domains = map(str.strip, self.selected_origins.split(','))
             if request.host not in domains:
                 return None
-        return '{}://{}{}:{}/'.format(self.protocol,
-                                      '{}{}{}@'.format(self.username or '',
-                                                       ':' if self.password else '',
-                                                       self.password or '')
-                                      if self.username else '',
-                                      self.host,
-                                      self.port)
+        auth = f'{self.username or ""}{":" if self.password else ""}{self.password or ""}@'
+        return f'{self.protocol}://{auth if self.username else ""}{self.host}:{self.port}/'
 
 
 class HTTPClient:
@@ -99,7 +94,7 @@ class HTTPClient:
         http = httplib2.Http(timeout=self.timeout, proxy_info=proxy_info)
         if self.credentials:
             http.add_credentials(self.credentials[0], self.credentials[1])
-        uri = '%s://%s%s' % (self.protocol, self.servername, self.url)
+        uri = f'{self.protocol}://{self.servername}{self.url}'
         if self.params:
             uri += '?' + urllib.parse.urlencode(self.params)
         response, content = http.request(uri, self.method, headers=self.headers)

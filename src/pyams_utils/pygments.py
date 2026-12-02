@@ -55,7 +55,7 @@ def get_pygments_style_view(request):
     modified = request.if_modified_since
     if modified is not None:
         return Response(status=NOT_MODIFIED)
-    style = request.params.get('style', 'default')
+    style = request.get_param('style', 'default')
     styles = HtmlFormatter(linenos='inline',
                            nowrap=False,
                            cssclass='source',

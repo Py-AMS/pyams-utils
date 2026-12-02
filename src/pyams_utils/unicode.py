@@ -99,6 +99,10 @@ def translate_string(value, escape_slashes=False, force_lower=True,
     :return: text without diacritics or special characters
 
     >>> from pyams_utils.unicode import translate_string
+    >>> translate_string(None)
+    ''
+    >>> translate_string('')
+    ''
     >>> input_string = 'Ceci est un test en Français !!!'
     >>> translate_string(input_string)
     'ceci est un test en francais'
@@ -111,6 +115,8 @@ def translate_string(value, escape_slashes=False, force_lower=True,
     >>> translate_string(input_string, keep_chars='!')
     'ceci est un test en francais !!!'
     """
+    if not value:
+        return ''
     if escape_slashes:
         value = value.replace("\\", "/").split("/")[-1]
     value = value.strip()

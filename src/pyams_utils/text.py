@@ -20,6 +20,7 @@ import html
 import re
 
 import docutils.core
+from docutils.writers.html5_polyglot import Writer as HTML5Writer
 from markdown import markdown
 from pyramid.interfaces import IRequest
 from zope.interface import Interface
@@ -244,7 +245,7 @@ class ReStructuredTextRenderer(BaseHTMLRenderer):
         if 'settings' in kwargs:
             overrides.update(kwargs['settings'])
         parts = docutils.core.publish_parts(self.context,
-                                            writer_name='html',
+                                            writer=HTML5Writer(),
                                             settings_overrides=overrides)
         return ''.join((parts['body_pre_docinfo'], parts['docinfo'], parts['body']))
 

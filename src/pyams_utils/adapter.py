@@ -18,6 +18,7 @@ and *context* and *request* and *view*.
 See :ref:`zca` to see how PyAMS can help components management.
 """
 
+import inspect
 import logging
 from inspect import isclass
 
@@ -30,11 +31,17 @@ from zope.location import locate as zope_locate
 from pyams_utils.factory import get_object_factory, is_interface
 from pyams_utils.registry import get_current_registry
 
-
 __docformat__ = 'restructuredtext'
 
 
 LOGGER = logging.getLogger('PyAMS (utils)')
+
+
+def call(callable, *args):
+    """Call a callable with a variable number of arguments"""
+    sig = inspect.signature(callable)
+    nb_params = len(sig.parameters)
+    return callable(*args[:nb_params])
 
 
 class ContextAdapter:
@@ -163,7 +170,10 @@ def query_adapter(interface, request, context=None, view=None, name=''):
     if adapter is None:
         adapter = registry.queryMultiAdapter((context, request), interface, name=name)
     if adapter is None:
-        adapter = registry.queryAdapter(context, interface, name=name)
+        if interface.providedBy(context):
+            adapter = context
+        else:
+            adapter = registry.queryAdapter(context, interface, name=name)
     return adapter
 
 
