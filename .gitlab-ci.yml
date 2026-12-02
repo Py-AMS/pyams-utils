@@ -54,6 +54,13 @@ test-python:
         - python -m pip install --upgrade pip setuptools
         - pip install zc.buildout coverage anybadge
         - mkdir -p eggs .buildout-cache
+        # zc.buildout 5.x (last release supporting Python 3.9) doesn't handle PEP 660
+        # editable installs: develop egg metadata must be generated into `src/`
+        - |
+            if python -c 'import sys; sys.exit(sys.version_info >= (3, 10))'; then
+                pip install hatchling hatch-vcs
+                python -c "from hatchling.build import prepare_metadata_for_build_wheel as p; print(p('src'))"
+            fi
         - buildout -c buildout.cfg buildout:eggs-directory=eggs buildout:download-cache=.buildout-cache
         - coverage erase
         - coverage run bin/test
