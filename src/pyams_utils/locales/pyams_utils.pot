@@ -1,132 +1,20 @@
 #
 # SOME DESCRIPTIVE TITLE
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2023.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE 1.0\n"
-"POT-Creation-Date: 2023-06-14 10:22+0200\n"
+"POT-Creation-Date: 2026-11-09 14:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: LANGUAGE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Lingua 4.15.0\n"
-
-#: ./src/pyams_utils/date.py:130
-msgid "%d/%m/%Y"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:131
-msgid "%H:%M"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:132
-msgid "%d/%m/%Y - %H:%M"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:134
-msgid "on %d/%m/%Y"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:135
-msgid "at %H:%M"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:136
-msgid "on %d/%m/%Y at %H:%M"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:223
-#, c-format
-msgid "%d months ago"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:225
-#, c-format
-msgid "%d weeks ago"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:227
-#, c-format
-msgid "%d days ago"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:229
-msgid "the day before yesterday"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:231
-msgid "yesterday"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:235
-#, c-format
-msgid "%d hours ago"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:237
-#, c-format
-msgid "%d minutes ago"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:239
-msgid "less than 5 minutes ago"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:316
-#, c-format
-msgid "%d months"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:318
-#, c-format
-msgid "%d weeks"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:320
-#, c-format
-msgid "%d days"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:325
-msgid "24 hours"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:327
-#, c-format
-msgid "%d day and %d hours"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:330
-#, c-format
-msgid "%d hours"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:334
-#, c-format
-msgid "%d minutes"
-msgstr ""
-
-#: ./src/pyams_utils/date.py:336
-#, c-format
-msgid "%d seconds"
-msgstr ""
-
-#: ./src/pyams_utils/text.py:125
-msgid "Simple text"
-msgstr ""
-
-#: ./src/pyams_utils/text.py:153
-msgid "ReStructured text"
-msgstr ""
-
-#: ./src/pyams_utils/text.py:180
-msgid "Markdown text"
-msgstr ""
+"Generated-By: Lingua 4.16.2\n"
 
 #: ./src/pyams_utils/size.py:42
 msgid "0 bytes"
@@ -142,6 +30,380 @@ msgstr ""
 
 #: ./src/pyams_utils/size.py:50
 msgid "0.0## Gb"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:31
+msgid "English (ASCII)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:32
+msgid "Traditional Chinese (big5)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:33
+msgid "Traditional Chinese (big5hkscs)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:34
+msgid "English (cp037)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:35
+msgid "Hebrew (cp424)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:36
+msgid "English (cp437)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:37
+msgid "Western Europe (cp500)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:38
+msgid "Arabic (cp720)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:39
+msgid "Greek (cp737)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:40
+msgid "Baltic languages (cp775)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:41
+msgid "Western Europe (cp850)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:42
+msgid "Central and Eastern Europe (cp852)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:43
+msgid "Bulgarian, Byelorussian, Macedonian, Russian, Serbian (cp855)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:44
+msgid "Hebrew (cp856)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:45
+msgid "Turkish (cp857)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:46
+msgid "Western Europe (cp858)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:47
+msgid "Portuguese (cp860)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:48
+msgid "Icelandic (cp861)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:49
+msgid "Hebrew (cp862)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:50
+msgid "Canadian (cp863)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:51
+msgid "Arabic (cp864)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:52
+msgid "Danish, Norwegian (cp865)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:53
+msgid "Russian (cp866)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:54
+msgid "Greek (cp869)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:55
+msgid "Thai (cp874)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:56
+msgid "Greek (cp875)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:57
+msgid "Japanese (cp932)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:58
+msgid "Korean (cp949)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:59
+msgid "Traditional Chinese (cp950)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:60
+msgid "Urdu (cp1006)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:61
+msgid "Turkish (cp1026)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:62
+msgid "Western Europe (cp1140)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:63
+msgid "Central and Eastern Europe (cp1250)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:64
+msgid "Bulgarian, Byelorussian, Macedonian, Russian, Serbian (cp1251)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:65
+msgid "Western Europe (cp1252)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:66
+msgid "Greek (cp1253)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:67
+msgid "Turkish (cp1254)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:68
+msgid "Hebrew (cp1255)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:69
+msgid "Arabic (cp1256)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:70
+msgid "Baltic languages (cp1257)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:71
+msgid "Vietnamese (cp1258)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:72
+msgid "Japanese (euc_jp)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:73
+msgid "Japanese (euc_jis_2004)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:74
+msgid "Japanese (euc_jisx0213)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:75
+msgid "Korean (euc_kr)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:76
+msgid "Simplified Chinese (gb2312)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:77
+msgid "Unified Chinese (gbk)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:78
+msgid "Unified Chinese (gb18030)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:79
+msgid "Simplified Chinese (hz)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:80
+msgid "Japanese (iso2022_jp)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:81
+msgid "Japanese (iso2022_jp_1)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:82
+msgid ""
+"Japanese, Korean, Simplified Chinese, Western Europe, Greek (iso2022_jp_2)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:83
+msgid "Japanese (iso2022_jp_2004)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:84
+msgid "Japanese (iso2022_jp_3)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:85
+msgid "Japanese (iso2022_jp_ext)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:86
+msgid "Korean (iso2022_kr)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:87
+msgid "West Europe (latin_1)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:88
+msgid "Central and Eastern Europe (iso8859_2)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:89
+msgid "Esperanto, Maltese (iso8859_3)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:90
+msgid "Baltic languages (iso8859_4)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:91
+msgid "Bulgarian, Byelorussian, Macedonian, Russian, Serbian (iso8859_5)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:92
+msgid "Arabic (iso8859_6)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:93
+msgid "Greek (iso8859_7)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:94
+msgid "Hebrew (iso8859_8)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:95
+msgid "Turkish (iso8859_9)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:96
+msgid "Nordic languages (iso8859_10)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:97
+msgid "Baltic languages (iso8859_13)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:98
+msgid "Celtic languages (iso8859_14)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:99
+msgid "Western Europe (iso8859_15)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:100
+msgid "South-Eastern Europe (iso8859_16)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:101
+msgid "Korean (johab)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:102
+msgid "Russian (koi8_r)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:103
+msgid "Ukrainian (koi8_u)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:104
+msgid "Bulgarian, Byelorussian, Macedonian, Russian, Serbian (mac_cyrillic)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:105
+msgid "Greek (mac_greek)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:106
+msgid "Icelandic (mac_iceland)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:107
+msgid "Central and Eastern Europe (mac_latin2)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:108
+msgid "Western Europe (mac_roman)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:109
+msgid "Turkish (mac_turkish)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:110
+msgid "Kazakh (ptcp154)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:111
+msgid "Japanese (shift_jis)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:112
+msgid "Japanese (shift_jis_2004)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:113
+msgid "Japanese (shift_jisx0213)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:114
+msgid "all languages (utf_32)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:115
+msgid "all languages (utf_32_be)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:116
+msgid "all languages (utf_32_le)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:117
+msgid "all languages (utf_16)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:118
+msgid "all languages (BMP only - utf_16_be)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:119
+msgid "all languages (BMP only - utf_16_le)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:120
+msgid "all languages (utf_7)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:121
+msgid "all languages (utf_8)"
+msgstr ""
+
+#: ./src/pyams_utils/encoding.py:122
+msgid "all languages (utf_8_sig)"
+msgstr ""
+
+#: ./src/pyams_utils/rest.py:154
+#, python-format
+msgid "${node} must be a string or an array of strings"
 msgstr ""
 
 #: ./src/pyams_utils/country.py:26
@@ -253,7 +515,7 @@ msgid "Bolivia (Plurinational State of)"
 msgstr ""
 
 #: ./src/pyams_utils/country.py:53
-msgid "Bonaire: Sint Eustatius and Saba"
+msgid "Bonaire, Sint Eustatius and Saba"
 msgstr ""
 
 #: ./src/pyams_utils/country.py:54
@@ -1172,373 +1434,120 @@ msgid ""
 "characters"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:31
-msgid "English (ASCII)"
+#: ./src/pyams_utils/text.py:207
+msgid "Simple text"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:32
-msgid "Traditional Chinese (big5)"
+#: ./src/pyams_utils/text.py:235
+msgid "ReStructured text"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:33
-msgid "Traditional Chinese (big5hkscs)"
+#: ./src/pyams_utils/text.py:262
+msgid "Markdown text"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:34
-msgid "English (cp037)"
+#: ./src/pyams_utils/date.py:154
+msgid "%d/%m/%Y"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:35
-msgid "Hebrew (cp424)"
+#: ./src/pyams_utils/date.py:155
+msgid "%H:%M"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:36
-msgid "English (cp437)"
+#: ./src/pyams_utils/date.py:156
+msgid "%d/%m/%Y - %H:%M"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:37
-msgid "Western Europe (cp500)"
+#: ./src/pyams_utils/date.py:158
+msgid "on %d/%m/%Y"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:38
-msgid "Arabic (cp720)"
+#: ./src/pyams_utils/date.py:159
+msgid "at %H:%M"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:39
-msgid "Greek (cp737)"
+#: ./src/pyams_utils/date.py:160
+msgid "on %d/%m/%Y at %H:%M"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:40
-msgid "Baltic languages (cp775)"
+#: ./src/pyams_utils/date.py:305
+#, python-format
+msgid "{months} months ago"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:41
-msgid "Western Europe (cp850)"
+#: ./src/pyams_utils/date.py:307
+#, python-format
+msgid "{weeks} weeks ago"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:42
-msgid "Central and Eastern Europe (cp852)"
+#: ./src/pyams_utils/date.py:309
+#, python-format
+msgid "{days} days ago"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:43
-msgid "Bulgarian, Byelorussian, Macedonian, Russian, Serbian (cp855)"
+#: ./src/pyams_utils/date.py:311
+msgid "the day before yesterday"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:44
-msgid "Hebrew (cp856)"
+#: ./src/pyams_utils/date.py:313
+msgid "yesterday"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:45
-msgid "Turkish (cp857)"
+#: ./src/pyams_utils/date.py:316
+#, python-format
+msgid "{hours} hours ago"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:46
-msgid "Western Europe (cp858)"
+#: ./src/pyams_utils/date.py:318
+#, python-format
+msgid "{minutes} minutes ago"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:47
-msgid "Portuguese (cp860)"
+#: ./src/pyams_utils/date.py:319
+msgid "less than 5 minutes ago"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:48
-msgid "Icelandic (cp861)"
+#: ./src/pyams_utils/date.py:333
+#, python-format
+msgid "{months} months"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:49
-msgid "Hebrew (cp862)"
+#: ./src/pyams_utils/date.py:335
+#, python-format
+msgid "{weeks} weeks"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:50
-msgid "Canadian (cp863)"
+#: ./src/pyams_utils/date.py:337
+#, python-format
+msgid "{days} days"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:51
-msgid "Arabic (cp864)"
+#: ./src/pyams_utils/date.py:341
+msgid "24 hours"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:52
-msgid "Danish, Norwegian (cp865)"
+#: ./src/pyams_utils/date.py:342
+#, python-format
+msgid "1 day and {hours} hours"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:53
-msgid "Russian (cp866)"
+#: ./src/pyams_utils/date.py:344
+#, python-format
+msgid "{hours} hours"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:54
-msgid "Greek (cp869)"
+#: ./src/pyams_utils/date.py:347
+#, python-format
+msgid "{minutes} minutes"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:55
-msgid "Thai (cp874)"
+#: ./src/pyams_utils/date.py:348
+#, python-format
+msgid "{seconds} seconds"
 msgstr ""
 
-#: ./src/pyams_utils/encoding.py:56
-msgid "Greek (cp875)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:57
-msgid "Japanese (cp932)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:58
-msgid "Korean (cp949)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:59
-msgid "Traditional Chinese (cp950)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:60
-msgid "Urdu (cp1006)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:61
-msgid "Turkish (cp1026)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:62
-msgid "Western Europe (cp1140)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:63
-msgid "Central and Eastern Europe (cp1250)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:64
-msgid "Bulgarian, Byelorussian, Macedonian, Russian, Serbian (cp1251)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:65
-msgid "Western Europe (cp1252)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:66
-msgid "Greek (cp1253)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:67
-msgid "Turkish (cp1254)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:68
-msgid "Hebrew (cp1255)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:69
-msgid "Arabic (cp1256)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:70
-msgid "Baltic languages (cp1257)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:71
-msgid "Vietnamese (cp1258)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:72
-msgid "Japanese (euc_jp)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:73
-msgid "Japanese (euc_jis_2004)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:74
-msgid "Japanese (euc_jisx0213)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:75
-msgid "Korean (euc_kr)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:76
-msgid "Simplified Chinese (gb2312)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:77
-msgid "Unified Chinese (gbk)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:78
-msgid "Unified Chinese (gb18030)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:79
-msgid "Simplified Chinese (hz)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:80
-msgid "Japanese (iso2022_jp)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:81
-msgid "Japanese (iso2022_jp_1)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:82
-msgid ""
-"Japanese, Korean, Simplified Chinese, Western Europe, Greek (iso2022_jp_2)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:83
-msgid "Japanese (iso2022_jp_2004)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:84
-msgid "Japanese (iso2022_jp_3)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:85
-msgid "Japanese (iso2022_jp_ext)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:86
-msgid "Korean (iso2022_kr)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:87
-msgid "West Europe (latin_1)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:88
-msgid "Central and Eastern Europe (iso8859_2)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:89
-msgid "Esperanto, Maltese (iso8859_3)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:90
-msgid "Baltic languages (iso8859_4)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:91
-msgid "Bulgarian, Byelorussian, Macedonian, Russian, Serbian (iso8859_5)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:92
-msgid "Arabic (iso8859_6)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:93
-msgid "Greek (iso8859_7)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:94
-msgid "Hebrew (iso8859_8)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:95
-msgid "Turkish (iso8859_9)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:96
-msgid "Nordic languages (iso8859_10)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:97
-msgid "Baltic languages (iso8859_13)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:98
-msgid "Celtic languages (iso8859_14)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:99
-msgid "Western Europe (iso8859_15)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:100
-msgid "South-Eastern Europe (iso8859_16)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:101
-msgid "Korean (johab)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:102
-msgid "Russian (koi8_r)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:103
-msgid "Ukrainian (koi8_u)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:104
-msgid "Bulgarian, Byelorussian, Macedonian, Russian, Serbian (mac_cyrillic)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:105
-msgid "Greek (mac_greek)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:106
-msgid "Icelandic (mac_iceland)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:107
-msgid "Central and Eastern Europe (mac_latin2)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:108
-msgid "Western Europe (mac_roman)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:109
-msgid "Turkish (mac_turkish)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:110
-msgid "Kazakh (ptcp154)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:111
-msgid "Japanese (shift_jis)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:112
-msgid "Japanese (shift_jis_2004)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:113
-msgid "Japanese (shift_jisx0213)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:114
-msgid "all languages (utf_32)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:115
-msgid "all languages (utf_32_be)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:116
-msgid "all languages (utf_32_le)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:117
-msgid "all languages (utf_16)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:118
-msgid "all languages (BMP only - utf_16_be)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:119
-msgid "all languages (BMP only - utf_16_le)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:120
-msgid "all languages (utf_7)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:121
-msgid "all languages (utf_8)"
-msgstr ""
-
-#: ./src/pyams_utils/encoding.py:122
-msgid "all languages (utf_8_sig)"
+#: ./src/pyams_utils/date.py:349
+msgid "less than 1 second"
 msgstr ""
 
 #. pylint: disable=unused-argument
@@ -1546,46 +1555,12 @@ msgstr ""
 msgid "Automatic detection"
 msgstr ""
 
-#: ./src/pyams_utils/pygments.py:136
+#: ./src/pyams_utils/pygments.py:135
 msgid "Source code"
 msgstr ""
 
 #: ./src/pyams_utils/interfaces/intids.py:34
 msgid "Indexed elements count"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/pygments.py:34
-msgid "Selected lexer"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/pygments.py:35
-msgid "Lexer used to format source code"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/pygments.py:40
-msgid "Display line numbers?"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/pygments.py:41
-msgid "If 'no', line numbers will be hidden"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/pygments.py:45
-msgid "Lines wrap?"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/pygments.py:46
-msgid ""
-"If 'yes', lines wraps will be enabled; line numbers will not be displayed if "
-"lines wrap is enabled..."
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/pygments.py:51
-msgid "Color style"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/pygments.py:52
-msgid "Selected color style"
 msgstr ""
 
 #: ./src/pyams_utils/interfaces/inherit.py:40
@@ -1594,84 +1569,6 @@ msgstr ""
 
 #: ./src/pyams_utils/interfaces/inherit.py:44
 msgid "Don't inherit from parent"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:30
-msgid "Connection name"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:31
-msgid "Registration name of ZEO connection"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:34
-msgid "ZEO server name"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:35
-msgid "Hostname of ZEO server"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:39
-msgid "ZEO server port"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:40
-msgid "Port number of ZEO server"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:44
-msgid "ZEO server storage"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:45
-msgid "Storage name on ZEO server"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:49
-msgid "ZEO user name"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:50
-msgid "User name on ZEO server; only for ZEO server before 5.0"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:53
-msgid "ZEO password"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:54
-msgid "User password on ZEO server; only for ZEO server before 5.0"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:58
-msgid "ZEO server realm"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:59
-msgid "Realm name on ZEO server; only for ZEO server before 5.0"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:63
-msgid "BLOBs directory"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:64
-msgid "Directory path for blob data"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:67
-msgid "Shared BLOBs directory ?"
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/zeo.py:68
-msgid ""
-"Flag whether the blob_dir is a server-shared filesystem that should be used "
-"instead of transferring blob data over zrpc."
-msgstr ""
-
-#: ./src/pyams_utils/interfaces/text.py:39
-msgid "Optional renderer label"
 msgstr ""
 
 #: ./src/pyams_utils/interfaces/__init__.py:34
@@ -1746,6 +1643,10 @@ msgstr ""
 msgid "Not an iterator"
 msgstr ""
 
+#: ./src/pyams_utils/interfaces/text.py:39
+msgid "Optional renderer label"
+msgstr ""
+
 #: ./src/pyams_utils/interfaces/timezone.py:31
 msgid "Server timezone"
 msgstr ""
@@ -1802,4 +1703,112 @@ msgstr ""
 msgid ""
 "If proxy usage is restricted to several domains names, you can set them here,"
 " separated by comas"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/pygments.py:34
+msgid "Selected lexer"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/pygments.py:35
+msgid "Lexer used to format source code"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/pygments.py:40
+msgid "Display line numbers?"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/pygments.py:41
+msgid "If 'no', line numbers will be hidden"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/pygments.py:45
+msgid "Lines wrap?"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/pygments.py:46
+msgid ""
+"If 'yes', lines wraps will be enabled; line numbers will not be displayed if "
+"lines wrap is enabled..."
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/pygments.py:51
+msgid "Color style"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/pygments.py:52
+msgid "Selected color style"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:30
+msgid "Connection name"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:31
+msgid "Registration name of ZEO connection"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:34
+msgid "ZEO server name"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:35
+msgid "Hostname of ZEO server"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:39
+msgid "ZEO server port"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:40
+msgid "Port number of ZEO server"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:44
+msgid "ZEO server storage"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:45
+msgid "Storage name on ZEO server"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:49
+msgid "ZEO user name"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:50
+msgid "User name on ZEO server; only for ZEO server before 5.0"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:53
+msgid "ZEO password"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:54
+msgid "User password on ZEO server; only for ZEO server before 5.0"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:58
+msgid "ZEO server realm"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:59
+msgid "Realm name on ZEO server; only for ZEO server before 5.0"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:63
+msgid "BLOBs directory"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:64
+msgid "Directory path for blob data"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:67
+msgid "Shared BLOBs directory ?"
+msgstr ""
+
+#: ./src/pyams_utils/interfaces/zeo.py:68
+msgid ""
+"Flag whether the blob_dir is a server-shared filesystem that should be used "
+"instead of transferring blob data over zrpc."
 msgstr ""
