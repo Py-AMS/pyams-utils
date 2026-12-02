@@ -19,7 +19,7 @@ template, or to get path of a given resources from a template.
 """
 
 import fanstatic
-from fanstatic import Resource
+from fanstatic import Resource as BaseResource
 from fanstatic.core import NeededResources, render_css, set_resource_file_existence_checking
 from fanstatic.injector import TopBottomInjector
 from pyramid.interfaces import IResponse
@@ -35,10 +35,29 @@ from pyams_utils.interfaces.tales import ITALESExtension
 __docformat__ = 'restructuredtext'
 
 
-def render_js(url, defer=False):
+def render_js(url, defer=False, async_=False):
     """Render tag to include Javascript resource"""
-    return '<script type="text/javascript" src="%s"%s></script>' % \
-           (url, ' defer' if defer else '')
+    return f'''<script type="text/javascript" src="{url}"{' defer' if defer else ''}{' async' if async_ else ''}></script>'''
+
+
+class Resource(BaseResource):
+    """Fanstatic resource with optional defer and async attributes"""
+
+    def __init__(self, library, relpath, defer=False, async_=False, **kwargs):
+        self.defer = defer
+        self.async_ = async_
+        super().__init__(library, relpath,
+                         # renderer=lambda x: render_js(x, self.defer, self.async_),
+                         **kwargs)
+
+    def render(self, library_url):
+        """Render resource tag"""
+        if self.ext == '.js':
+            return render_js(f'{library_url}/{self.relpath}', self.defer, self.async_)
+        elif self.ext == '.css':
+            return render_css(f'{library_url}/{self.relpath}')
+        else:
+            return ''
 
 
 class ResourceWithData(Resource):
@@ -61,6 +80,10 @@ class ResourceWithData(Resource):
         """Get resource data as string"""
         return format_data(self.data)
 
+    def render(self, library_url):
+        """Render resource tag"""
+        return super(Resource, self).render(library_url)
+
     def custom_renderer(self, resource_url):
         """Custom resource renderer used to include custom data attributes"""
         if self.ext == '.js':
@@ -80,7 +103,7 @@ class ExternalResource(Resource):
 
     dependency_nr = 0
 
-    def __init__(self, library, path, defer=False, resource_type=None, **kwargs):
+    def __init__(self, library, path, defer=False, async_=False, resource_type=None, **kwargs):
         set_resource_file_existence_checking(False)
         try:
             if 'renderer' in kwargs:
@@ -91,6 +114,7 @@ class ExternalResource(Resource):
         finally:
             set_resource_file_existence_checking(True)
         self.defer = defer
+        self.async_ = async_
         if resource_type:
             self.resource_type = resource_type
         else:
@@ -101,7 +125,7 @@ class ExternalResource(Resource):
         if self.resource_type == 'css':
             return render_css(self.relpath)
         if self.resource_type == 'js':
-            return render_js(self.relpath, self.defer)
+            return render_js(self.relpath, self.defer, self.async_)
         return ''
 
 
