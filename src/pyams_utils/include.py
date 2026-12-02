@@ -29,7 +29,7 @@ from pyams_utils.container import ParentSelector
 from pyams_utils.context import ContextSelector
 from pyams_utils.i18n import set_locales
 from pyams_utils.interfaces.monitor import MONITOR_API_PATH, MONITOR_API_ROUTE
-from pyams_utils.request import RequestSelector, get_annotations, get_debug, get_display_context
+from pyams_utils.request import RequestSelector, get_annotations, get_debug, get_display_context, get_param
 from pyams_utils.tales import ExtensionExpr
 from pyams_utils.traversing import NamespaceTraverser
 
@@ -54,6 +54,7 @@ def include_package(config):
 
     # add request properties
     config.add_request_method(get_annotations, 'annotations', reify=True)
+    config.add_request_method(get_param, 'get_param')
     config.add_request_method(get_debug, 'debug', reify=True)
     config.add_request_method(get_display_context, 'display_context', property=True)
 
