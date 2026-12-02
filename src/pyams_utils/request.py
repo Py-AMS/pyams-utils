@@ -14,11 +14,17 @@
 
 
 """
-
+import datetime
+import inspect
+import json
 import logging
+from datetime import timezone
 
+from pyramid.httpexceptions import HTTPBadRequest, HTTPException
 from pyramid.interfaces import IRequest, IRequestFactory
+from pyramid.path import DottedNameResolver
 from pyramid.request import Request
+from pyramid.settings import asbool
 from pyramid.threadlocal import get_current_registry, get_current_request
 from zope.annotation.interfaces import IAnnotations, IAttributeAnnotatable
 from zope.interface import Interface, alsoProvides
@@ -28,6 +34,7 @@ from pyams_utils.interfaces import DISPLAY_CONTEXT_KEY_NAME, ICacheKeyValue, Mis
 from pyams_utils.interfaces.tales import ITALESExtension
 
 __docformat__ = 'restructuredtext'
+__resolver__ = DottedNameResolver(__name__)
 
 
 LOGGER = logging.getLogger('PyAMS (utils)')
@@ -200,6 +207,7 @@ def create_request(path='/', environ=None, base_url=None, headers=None,
     request.display_context = context if display_context is None else display_context
     request.view_name = view_name
     request.annotations = get_annotations(request)
+    request.get_param = lambda *args, **kwargs: get_param(request, *args, **kwargs)
     if principal_id is not None:
         try:
             # pylint: disable=import-outside-toplevel
@@ -241,6 +249,144 @@ def get_annotations(request):
     """
     alsoProvides(request, IAttributeAnnotatable)
     return IAnnotations(request, None)
+
+
+def _get_param_from_dict(request, params, name, default=_MARKER, type=None,
+                         validate=None, loads=True, nullable=False):
+    """
+    Pull a parameter out of a dict and perform type conversion.
+
+    Parameters
+    ----------
+    request : :class:`~pyramid.request.Request`
+    params : dict
+    name : str
+        The name of the parameter to retrieve
+    default : object
+        The default value to use if the parameter is missing
+    type : type
+        A python type such as str, list, dict, bool, or datetime
+    validate : callable, optional
+        Callable test to validate parameter value
+    loads : bool
+        If True, JSON decode list/dict data types
+
+    Raises
+    ------
+    exc : :class:`~pyramid.httpexceptions.HTTPBadRequest`
+        If the parameter is missing and no default specified
+
+    """
+    type = __resolver__.maybe_resolve(type)
+    # If the type arg is wrapped with @argify, then it is a multi-param
+    # argument and retrieves its parameters directly
+    if type is not None:
+        if getattr(type, '__argify__', False):
+            return type(request.context, request)
+        elif hasattr(type, '__from_json__'):
+            if getattr(type.__from_json__, '__argify__', False):
+                return type.__from_json__(request.context, request)
+
+    try:
+        if hasattr(params, 'getall'):
+            arg = params.getall(name)
+            if not arg:
+                raise KeyError
+            if len(arg) == 1:
+                arg = arg[0]
+        else:
+            arg = params[name]
+    except KeyError:
+        if default is _MARKER:
+            if nullable:
+                return None
+            raise HTTPBadRequest("Missing argument '%s'" % name)
+        else:
+            return default
+    try:
+        if (arg is None) and nullable:
+            return None
+        if type is None:
+            value = arg
+        elif type is list or type is dict:
+            if loads and isinstance(arg, str):
+                arg = json.loads(arg)
+            if not isinstance(arg, type):
+                raise HTTPBadRequest("Argument '%s' is the wrong type!" % name)
+            value = arg
+        elif type is set:
+            if loads:
+                arg = json.loads(arg)
+            value = set(arg)
+        elif type is datetime.datetime or type is datetime:
+            value = datetime.datetime.fromtimestamp(float(arg), timezone.utc)
+        elif type is datetime.timedelta:
+            value = datetime.timedelta(seconds=float(arg))
+        elif type is datetime.date:
+            if isinstance(arg, float) or arg.isdigit():
+                value = datetime.datetime.fromtimestamp(int(arg), timezone.utc).date()
+            else:
+                value = datetime.datetime.strptime(arg, '%Y-%m-%d').date()
+        elif type is bool:
+            value = asbool(arg)
+        elif type is float:
+            value = type(arg)
+        else:
+            if loads:
+                arg = json.loads(arg)
+            if hasattr(type, '__from_json__'):
+                argspec = inspect.getfullargspec(type.__from_json__)
+                args = list(argspec.args)
+                # Pop the leading 'cls' if this is a classmethod
+                if inspect.ismethod(type.__from_json__):
+                    args.pop(0)
+                if len(args) == 1 and argspec.varargs is None:
+                    value = type.__from_json__(arg)
+                else:
+                    value = type.__from_json__(request, arg)
+            else:
+                value = type(arg)
+        if (validate is not None) and not validate(value):
+            raise HTTPBadRequest("Validation check on '%s' failed" % name)
+        return value
+    except Exception as e:
+        if isinstance(e, HTTPException):
+            raise
+        raise HTTPBadRequest("Badly formatted parameter '%s'" % name)
+
+
+def _get_param_from_request(request, name):
+    """
+    Pull the relevant parameters off the request.
+
+    Parameters
+    ----------
+    request : :class:`~pyramid.interfaces.IRequest`
+
+    Returns
+    -------
+    params : dict
+    loads : bool
+        If true, any lists/dicts in the params need to be decoded from JSON
+
+    """
+    if request.method not in ('GET', 'DELETE'):
+        content_type = getattr(request, 'content_type', '').split(';', 1)[0]
+        if content_type == 'application/json':
+            return request.json_body, False
+    return request.params, True
+    
+
+def get_param(request, name, default=None, type=None, validate=None, nullable=False):
+    """Extract param from request
+
+    This request method is used to extract a parameter from a request.
+    Parameter can be provided via request URL, POST data or GET data, in JSON
+    or in classic params when using x-www-form-urlencoded content type.
+    """
+    params, loads = _get_param_from_request(request, name)
+    return _get_param_from_dict(request, params, name, default=default, loads=loads,
+                                type=type, validate=validate, nullable=nullable)
 
 
 def get_debug(request):  # pylint: disable=unused-argument
