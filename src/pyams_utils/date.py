@@ -302,21 +302,51 @@ def get_age(value, request=None):
     now = gmtime(datetime.now(timezone.utc))
     delta = now - gmtime(value)
     if delta.days > 60:
-        return translate(_("%d months ago")) % int(round(delta.days * 1.0 / 30))
+        return translate(_("{months} months ago")).format(months=int(round(delta.days * 1.0 / 30)))
     if delta.days > 10:
-        return translate(_("%d weeks ago")) % int(round(delta.days * 1.0 / 7))
+        return translate(_("{weeks} weeks ago")).format(weeks=int(round(delta.days * 1.0 / 7)))
     if delta.days > 2:
-        return translate(_("%d days ago")) % delta.days
+        return translate(_("{days} days ago")).format(days=delta.days)
     if delta.days == 2:
         return translate(_("the day before yesterday"))
     if delta.days == 1:
         return translate(_("yesterday"))
     hours = int(round(delta.seconds * 1.0 / 3600))
     if hours > 1:
-        return translate(_("%d hours ago")) % hours
+        return translate(_("{hours} hours ago")).format(hours=hours)
     if delta.seconds > 300:
-        return translate(_("%d minutes ago")) % int(round(delta.seconds * 1.0 / 60))
+        return translate(_("{minutes} minutes ago")).format(minutes=int(round(delta.seconds * 1.0 / 60)))
     return translate(_("less than 5 minutes ago"))
+
+
+def get_delta_duration(delta, request=None):
+    """Get 'human' delta as string between two dates
+
+    :param timedelta delta: input timedelta to be converted to human readable string
+    :param request: the request from which to extract localization infos
+    :return: str; approximate delta between the two input dates
+    """
+    if request is None:
+        request = check_request()
+    translate = request.localizer.translate
+    if delta.days > 60:
+        return translate(_("{months} months")).format(months=int(round(delta.days * 1.0 / 30)))
+    if delta.days > 10:
+        return translate(_("{weeks} weeks")).format(weeks=int(round(delta.days * 1.0 / 7)))
+    if delta.days >= 2:
+        return translate(_("{days} days")).format(days=delta.days)
+    hours = int(round(delta.seconds * 1.0 / 3600))
+    if delta.days == 1:
+        if hours == 0:
+            return translate(_("24 hours"))
+        return translate(_("1 day and {hours} hours")).format(hours=hours)
+    if hours > 2:
+        return translate(_("{hours} hours")).format(hours=hours)
+    minutes = int(round(delta.seconds * 1.0 / 60))
+    if minutes > 2:
+        return translate(_("{minutes} minutes")).format(minutes=minutes)
+    return translate(_("{seconds} seconds")).format(seconds=delta.seconds) \
+        if delta.seconds > 1 else translate(_("less than 1 second"))
 
 
 def get_duration(first, last=None, request=None):  # pylint: disable=too-many-branches
@@ -393,26 +423,21 @@ def get_duration(first, last=None, request=None):  # pylint: disable=too-many-br
             last = UTC.localize(last)
         first, last = min(first, last), max(first, last)
         delta = last - first
-    if request is None:
-        request = check_request()
-    translate = request.localizer.translate
-    if delta.days > 60:
-        return translate(_("%d months")) % int(round(delta.days * 1.0 / 30))
-    if delta.days > 10:
-        return translate(_("%d weeks")) % int(round(delta.days * 1.0 / 7))
-    if delta.days >= 2:
-        return translate(_("%d days")) % delta.days
-    hours = int(round(delta.seconds * 1.0 / 3600))
-    if delta.days == 1:
-        if hours == 0:
-            return translate(_("24 hours"))
-        return translate(_("%d day and %d hours")) % (delta.days, hours)
-    if hours > 2:
-        return translate(_("%d hours")) % hours
-    minutes = int(round(delta.seconds * 1.0 / 60))
-    if minutes > 2:
-        return translate(_("%d minutes")) % minutes
-    return translate(_("%d seconds")) % delta.seconds
+    return get_delta_duration(delta, request)
+
+
+def get_seconds_duration(value, request=None):
+    """Get 'human' time length of a value given in seconds
+    
+    :param int value: input value in seconds
+    :param IRequest request: the request from which to extract localization infos
+    :return: str; approximate time length of the input value converted to
+        months, weeks, days, hours or minutes
+    """
+    if not value:
+        return MISSING_INFO
+    delta = timedelta(seconds=value)
+    return get_delta_duration(delta, request)
 
 
 #
