@@ -403,7 +403,9 @@ msgstr "toutes les langues (utf_8_sig)"
 #: src/pyams_utils/rest.py:154
 #, python-format
 msgid "${node} must be a string or an array of strings"
-msgstr "${node} doit être une chaîne de caractères ou un tableau de chaînes de caractères"
+msgstr ""
+"${node} doit être une chaîne de caractères ou un tableau de chaînes de "
+"caractères"
 
 #: src/pyams_utils/country.py:26
 msgid "Afghanistan"
