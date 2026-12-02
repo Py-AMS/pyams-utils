@@ -89,6 +89,19 @@ class ICacheKeyValue(Interface):
     """
 
 
+class IJSONConverter(Interface):
+    """JSON converter interface
+
+    This interface can be used to register an "interface's JSON converter".
+    For a given interface, such converter can be used to get a JSON representation of an object
+    providing this interface; several converters can be registered for the same interface if they
+    have distinct names. See :py:mod:`pyams_utils.json` module.
+    """
+
+    def to_json(self):
+        """Get JSON representation of the object"""
+
+
 class IOptionalUtility(Interface):
     """Marker interface for utilities that can be removed"""
 

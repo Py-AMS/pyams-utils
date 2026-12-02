@@ -68,7 +68,7 @@ class IZEOConnection(Interface):
                            description=_(
                                "Flag whether the blob_dir is a server-shared filesystem "
                                "that should be used instead of transferring blob data over zrpc."),
-                           required=True,
+                           required=False,
                            default=False)
 
     connection = Attribute("Current ZEO connection")

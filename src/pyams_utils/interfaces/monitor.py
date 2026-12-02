@@ -8,6 +8,11 @@
 # FOR A PARTICULAR PURPOSE.
 #
 
+"""PyAMS_utils.interfaces.monitor module
+
+This module provides interfaces for monitoring extensions.
+"""
+
 from zope.interface import Interface
 from zope.schema import Choice, Text, TextLine
 
@@ -45,6 +50,6 @@ class IMonitorExtensionStatus(Interface):
 
 class IMonitorExtension(Interface):
     """Monitor extension utility interface"""
-    
+
     def get_status(self, request):
         """Returns an iterator over the available extensions status list"""

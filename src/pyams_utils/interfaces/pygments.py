@@ -39,13 +39,13 @@ class IPygmentsCodeConfiguration(Interface):
 
     display_linenos = Bool(title=_("Display line numbers?"),
                            description=_("If 'no', line numbers will be hidden"),
-                           required=True,
+                           required=False,
                            default=True)
 
     disable_wrap = Bool(title=_("Lines wrap?"),
                         description=_("If 'yes', lines wraps will be enabled; line numbers will "
                                       "not be displayed if lines wrap is enabled..."),
-                        required=True,
+                        required=False,
                         default=False)
 
     style = Choice(title=_("Color style"),
