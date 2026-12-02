@@ -283,6 +283,46 @@ Traverser should handle virtual host correctly:
     True
 
 
+Custom '@' extension traverser
+------------------------------
+
+You can provide another kind of traverser using the `IExtensionTraverser` interface. This
+extension is called using a '@' character as prefix in the URL:
+
+    >>> request = DummyRequest(path='/@extension/child', matchdict=None)
+    >>> result = traverser(request)
+    Traceback (most recent call last):
+    ...
+    pyramid.httpexceptions.HTTPNotFound: The resource could not be found.
+
+ Let's declare a new extension, which will simply log its path arguments and return the context:
+
+    >>> from pyams_utils.interfaces.traversing import IExtensionTraverser
+
+    >>> class ExtensionTraverser(ContextRequestAdapter):
+    ...     def traverse(self, path):
+    ...         print(path)
+    ...         return self.context
+
+    >>> config.registry.registerAdapter(ExtensionTraverser,
+    ...                                 required=(object, DummyRequest),
+    ...                                 provided=IExtensionTraverser,
+    ...                                 name='extension')
+
+    >>> result = traverser(request)
+    ('@extension', 'child')
+    >>> pprint.pprint(result)
+    {'context': <...MyFolder object at 0x...>,
+     'root': <...MyFolder object at 0x...>,
+     'subpath': (),
+     'traversed': ('@extension', 'child'),
+     'view_name': '',
+     'virtual_root': <...MyFolder object at 0x...>,
+     'virtual_root_path': ()}
+    >>> result['context'] is child
+    True
+
+
 Getting context parents
 -----------------------
 

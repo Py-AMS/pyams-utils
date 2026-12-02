@@ -7,6 +7,11 @@ Changelog
  - added support for Python 3.13, 3.14 and 3.15 (3.13 is still the development platform)
  - prepared for ZMI migration to MyAMS v3
 
+2.10.0
+------
+ - updated namespace traverser to be able to create views on other views, and to add traversing extensions
+   support
+
 2.9.0
 -----
  - added new "phrase" TALES extension to extract first phrases of a given text

@@ -49,6 +49,7 @@ class NamespaceTraverser(ResourceTreeTraverser):
 
     PLUS_SELECTOR = '+'
     NAMESPACE_SELECTOR = PLUS_SELECTOR * 2
+    EXTENSION_SELECTOR = '@'
 
     def __call__(self, request):
         # pylint: disable=too-many-locals,too-many-branches,too-many-statements
@@ -112,6 +113,7 @@ class NamespaceTraverser(ResourceTreeTraverser):
             plus_selector = self.PLUS_SELECTOR
             ns_selector = self.NAMESPACE_SELECTOR
             view_selector = self.VIEW_SELECTOR
+            extension_selector = self.EXTENSION_SELECTOR
             vpath_tuple = split_path_info(vpath)
 
             for segment in vpath_tuple:
@@ -172,7 +174,7 @@ class NamespaceTraverser(ResourceTreeTraverser):
                         'root': root
                     }
                 
-                elif segment[:1] == '@':
+                elif segment[:1] == extension_selector:
                     # check for an extension adapter using '@name' annotation
                     name = segment[1:]
                     traverser = queryMultiAdapter((obj, request), IExtensionTraverser, name=name)
@@ -185,8 +187,8 @@ class NamespaceTraverser(ResourceTreeTraverser):
                 try:
                     getitem = obj.__getitem__
                 except AttributeError:
+                    # check for view matching current segment
                     if len(vpath_tuple) > i + 1:
-                        request.context = obj
                         view = request.registry.queryMultiAdapter((obj, request), IView, name=segment)
                         if view is not None:
                             try:
