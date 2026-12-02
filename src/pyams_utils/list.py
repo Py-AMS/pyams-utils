@@ -20,6 +20,7 @@ tuple containing a boolean value to specify if iterator is empty or not, and the
 iterator).
 """
 
+import math
 from itertools import filterfalse, tee, zip_longest
 from random import random, shuffle
 
@@ -72,6 +73,29 @@ def unique(seq, key=None):
                 seen_add(k)
                 result.append(element)
     return result
+
+
+def subset_iter(iterable, start_condition=None, limit=None):
+    """Returns a subset of an iterator
+
+    :param iterator iterable: input iterator
+    :param callable start_condition: a function which is used to check if an element is the first
+        element of the subset; if None, the first element of the iterator is used as first element
+        of the subset
+    :param int limit: maximum number of elements to return
+    :return: a subset of the initial iterator
+    """
+    if start_condition is None:
+        start_condition = lambda x: True
+    if limit is None:
+        limit = math.inf
+    count = 0
+    for element in iterable:
+        if start_condition(element):
+            yield element
+            count += 1
+            if count >= limit:
+                break
 
 
 def unique_iter(iterable, key=None):

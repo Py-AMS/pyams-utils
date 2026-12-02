@@ -55,6 +55,32 @@ You can also set an 'id' function applied on each element:
     ['A', 'B', '2', 4]
 
 
+Getting a subset of an iterator
+-------------------------------
+
+The "subset_iter" function returns an iterator over a subset of an input iterable, starting at a given
+position and returning a given number of elements. The first element of the iterable is chosen using a
+condition which must be satisfied to choose the provided element as the first one. If no condition is provided,
+the first element is chosen. The number of elements is given by the "limit" parameter, which defaults to None,
+meaning that all elements will be returned. If the "limit" parameter is set to a positive integer, only that number
+of elements will be returned.
+
+    >>> from pyams_utils.list import subset_iter
+
+    >>> mylist = [1, 2, 3, 4, 5]
+    >>> list(subset_iter(mylist))
+    [1, 2, 3, 4, 5]
+
+    >>> list(subset_iter(mylist, limit=2))
+    [1, 2]
+
+    >>> list(subset_iter(mylist, start_condition=lambda x: x > 2, limit=3))
+    [3, 4, 5]
+
+    >>> list(subset_iter(mylist, start_condition=lambda x: x > 2, limit=10))
+    [3, 4, 5]
+
+
 Getting last elements of unique iterator lists
 ----------------------------------------------
 
