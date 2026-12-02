@@ -16,16 +16,25 @@
 This module provides small testing helpers.
 """
 
-import sys
-
 import lxml.etree
 import lxml.html
+import sys
 
 from fanstatic import Library, Resource
 from fanstatic.core import set_resource_file_existence_checking
+from pyramid.testing import DummyRequest as DummyRequestBase
 
+from pyams_utils.request import get_param
 
 __docformat__ = 'restructuredtext'
+
+
+class DummyRequest(DummyRequestBase):
+    """Dummy request class"""
+    
+    def get_param(self, name, default=None):
+        """Get a parameter value"""
+        return get_param(self, name, default)
 
 
 class DummyVenusianInfo:
