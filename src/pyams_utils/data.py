@@ -61,6 +61,29 @@ def format_data(mapping):
     return ' '.join((f'data-{k}="{v}"' for k, v in mapping.items()))
 
 
+def snake_to_camel(snake_str: str) -> str:
+    """Convert a snake_case string to camelCase
+
+    >>> from pyams_utils.data import snake_to_camel
+    >>> snake_to_camel('my_snake_case_string')
+    'mySnakeCaseString'
+    >>> snake_to_camel('')
+    ''
+    >>> snake_to_camel(None)
+    ''
+    
+    Untouched strings can be specified by enclosing text with '^' characters:
+    >>> snake_to_camel('^my_snake_case_string^')
+    'my_snake_case_string'
+    """
+    if not snake_str:
+        return ''
+    if snake_str.startswith('^') and snake_str.endswith('^'):
+        return snake_str[1:-1]
+    components = snake_str.split('_')
+    return components[0] + ''.join(x.title() for x in components[1:])
+
+
 @implementer(IObjectData)
 class ObjectDataManagerMixin:
     """Object data manager mixin class"""
