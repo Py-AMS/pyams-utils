@@ -18,6 +18,7 @@ authentication headers.
 
 import urllib.parse
 import httplib2
+import socks
 
 from persistent import Persistent
 from zope.schema.fieldproperty import FieldProperty
@@ -83,7 +84,7 @@ class HTTPClient:
         """Common HTTP request"""
         if self.proxy and (len(self.proxy) == 2):
             proxy_info = httplib2.ProxyInfo(
-                httplib2.socks.PROXY_TYPE_HTTP,
+                socks.PROXY_TYPE_HTTP,
                 proxy_host=self.proxy[0],
                 proxy_port=self.proxy[1],
                 proxy_rdns=self.rdns,
