@@ -20,9 +20,9 @@ a given interface.
 """
 
 from pyramid.exceptions import NotFound, URLDecodeError
-from pyramid.interfaces import VH_ROOT_KEY
+from pyramid.interfaces import IView, VH_ROOT_KEY
 from pyramid.location import lineage
-from pyramid.traversal import ResourceTreeTraverser, split_path_info, decode_path_info
+from pyramid.traversal import ResourceTreeTraverser, decode_path_info, split_path_info
 from pyramid.util import is_nonstr_iter
 from zope.component import queryAdapter, queryMultiAdapter
 from zope.interface import Interface
@@ -32,9 +32,8 @@ from zope.location.interfaces import IContained
 from zope.traversing.interfaces import BeforeTraverseEvent, ITraversable
 
 from pyams_utils.adapter import ContextAdapter, adapter_config
-from pyams_utils.interfaces.traversing import IPathElements
+from pyams_utils.interfaces.traversing import IExtensionTraverser, IPathElements
 from pyams_utils.registry import query_utility
-
 
 __docformat__ = 'restructuredtext'
 
@@ -172,10 +171,34 @@ class NamespaceTraverser(ResourceTreeTraverser):
                         'virtual_root_path': vroot_tuple,
                         'root': root
                     }
+                
+                elif segment[:1] == '@':
+                    # check for an extension adapter using '@name' annotation
+                    name = segment[1:]
+                    traverser = queryMultiAdapter((obj, request), IExtensionTraverser, name=name)
+                    if traverser is None:
+                        raise NotFound()
+                    obj = traverser.traverse(vpath_tuple[vroot_idx + i + 1:])
+                    i += 1
+                    continue
 
                 try:
                     getitem = obj.__getitem__
                 except AttributeError:
+                    if len(vpath_tuple) > i + 1:
+                        request.context = obj
+                        view = request.registry.queryMultiAdapter((obj, request), IView, name=segment)
+                        if view is not None:
+                            try:
+                                from pyams_pagelet.interfaces import IPagelet, PageletCreatedEvent
+                            except ImportError:
+                                pass
+                            else:
+                                if IPagelet.providedBy(view):
+                                    request.registry.notify(PageletCreatedEvent(view))
+                            obj = view
+                            i += 1
+                            continue
                     return {
                         'context': obj,
                         'view_name': segment,
@@ -189,10 +212,31 @@ class NamespaceTraverser(ResourceTreeTraverser):
                 try:
                     next_item = getitem(segment)
                 except KeyError:
+                    subpath = vpath_tuple[i + 1:]
+                    if subpath:  # check for a view on a view!
+                        request.context = obj
+                        view = request.registry.queryMultiAdapter((obj, request), IView, name=segment)
+                        if view is not None:
+                            try:
+                                from pyams_pagelet.interfaces import IPagelet, PageletCreatedEvent
+                            except ImportError:
+                                pass
+                            else:
+                                if IPagelet.providedBy(view):
+                                    request.registry.notify(PageletCreatedEvent(view))
+                            return {
+                                'context': view,
+                                'view_name': subpath[0],
+                                'subpath': '',
+                                'traversed': (),
+                                'virtual_root': vroot,
+                                'virtual_root_path': vroot_tuple,
+                                'root': root
+                            }
                     return {
                         'context': obj,
                         'view_name': segment,
-                        'subpath': vpath_tuple[i + 1:],
+                        'subpath': subpath,
                         'traversed': vpath_tuple[:vroot_idx + i + 1],
                         'virtual_root': vroot,
                         'virtual_root_path': vroot_tuple,
