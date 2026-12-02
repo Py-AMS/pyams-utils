@@ -11,6 +11,7 @@ coverage/
 build/
 dist/
 src/pyams_utils.egg-info/
+src/pyams_utils-*.dist-info/
 
 # Misc
 .DS_Store
