@@ -19,7 +19,8 @@ require a custom adapter between :py:class:`IRequest <pyramid.interfaces.IReques
 Other systems can also get timezone from source IP address (see, for example,
 `https://ip-api.com/').
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
 
     >>> from cornice import includeme as include_cornice
@@ -40,7 +41,7 @@ Other systems can also get timezone from source IP address (see, for example,
 "tztime" is used to check timezone of provided datetime; if no timezone is associated, the
 provided datetime is localized in UTC:
 
-    >>> now = datetime.utcnow()
+    >>> now = datetime.now()
     >>> now.tzinfo is None
     True
     >>> now = datetime.now(timezone.utc)

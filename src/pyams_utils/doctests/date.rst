@@ -5,7 +5,8 @@ PyAMS utils date module
 
 Dates functions are used to convert dates from/to string representation:
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
 
     >>> from cornice import includeme as include_cornice

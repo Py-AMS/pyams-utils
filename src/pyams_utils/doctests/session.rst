@@ -6,7 +6,8 @@ PyAMS_utils session module
 This module can be used to handle session data, which works nearly as request data but is
 stored into session:
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
 
     >>> request = DummyRequest()

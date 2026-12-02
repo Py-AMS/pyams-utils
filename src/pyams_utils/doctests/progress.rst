@@ -49,6 +49,7 @@ Please note that all module functions are using a global lock in the persistent 
     True
     >>> pprint.pprint(get_progress_status(task_id))
     {'current': 0,
+     'endStatus': 'unknown',
      'label': 'Test task',
      'length': 100,
      'owner': 'principal.id',
@@ -59,6 +60,7 @@ Please note that all module functions are using a global lock in the persistent 
     >>> set_progress_status(task_id, length=100, current=50)
     >>> pprint.pprint(get_progress_status(task_id))
     {'current': 50,
+     'endStatus': 'unknown',
      'label': 'Test task',
      'length': 100,
      'message': None,
@@ -67,9 +69,10 @@ Please note that all module functions are using a global lock in the persistent 
      'status': 'running',
      'tags': None}
 
-    >>> set_progress_status(task_id, length=100, current=100, status='finished')
+    >>> set_progress_status(task_id, length=100, current=100, status='finished', end_status='success')
     >>> pprint.pprint(get_progress_status(task_id))
     {'current': 100,
+     'endStatus': 'success',
      'label': 'Test task',
      'length': 100,
      'message': None,
@@ -89,10 +92,11 @@ Getting status of a finished task is removing it from tasks list:
 Progress status view
 --------------------
 
-    >>> from pyramid.testing import DummyRequest
+    >>> from pyams_utils.testing import DummyRequest
     >>> from pyams_utils.progress import get_progress_status_view
 
     >>> request = DummyRequest()
+    >>> request.get_param = lambda name, default=None: request.params.get(name, default)
     >>> get_progress_status_view(request)
     Traceback (most recent call last):
     ...
@@ -100,9 +104,14 @@ Progress status view
 
     >>> task_id = str(uuid.uuid1())
     >>> request = DummyRequest(params={'progress_id': task_id})
+    >>> request.get_param = lambda name, default=None: request.params.get(name, default)
     >>> get_progress_status_view(request)
     {'status': 'unknown'}
 
     >>> set_progress_status(task_id, length=100, current=50)
     >>> pprint.pprint(get_progress_status_view(request))
-    {'current': 50, 'length': 100, 'message': None, 'status': 'running'}
+    {'current': 50,
+     'endStatus': 'unknown',
+     'length': 100,
+     'message': None,
+     'status': 'running'}

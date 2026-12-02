@@ -7,7 +7,8 @@ PyAMS_utils provides a custom TALES expression, called "tales", which allows to 
 TALES "extensions"; these extensions are custom single or multi-adapters to ITALESExtension
 interface and can be used from Chameleon templates:
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
 
     >>> from cornice import includeme as include_cornice

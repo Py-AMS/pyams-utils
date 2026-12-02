@@ -79,7 +79,7 @@ PyAMS provides a custom traverser called **NamespaceTraverser**; in addition to 
 provided by Pyramid, this traverser allows to define custom "traversing namespaces", which can be
 defined as adapters to *ITraversable* interface:
 
-    >>> from pyramid.testing import DummyRequest
+    >>> from pyams_utils.testing import DummyRequest
     >>> from pyams_utils.traversing import NamespaceTraverser
 
     >>> traverser = NamespaceTraverser(parent)

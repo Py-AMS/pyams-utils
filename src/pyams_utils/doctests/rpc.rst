@@ -8,7 +8,8 @@ This small module is used to handle RPC exceptions.
 JSON-RPC and XML-RPC use distinct exceptions classes, but both of them provide the same
 set of application specific error codes.
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
 
     >>> from pyams_utils.rpc import raise_rpc_exception, RPC_FORBIDDEN

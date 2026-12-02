@@ -6,7 +6,8 @@ PyAMS_utils size module
 Thi smodule is providing a single function to convert size value (given in bytes) in "human"
 format:
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
 
     >>> from pyramid.threadlocal import manager

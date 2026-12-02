@@ -8,7 +8,8 @@ It allows you to check the status of the application and all registered monitori
 
 Setting up the testing environment:
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
 
     >>> from cornice import includeme as include_cornice

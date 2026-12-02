@@ -5,7 +5,7 @@ PyAMS_utils xmlrpc protocol helpers
 
 PyAMS_utils provides an "xmlrpc" module which helps using XML-RPC protocol:
 
-    >>> from pyramid.testing import DummyRequest
+    >>> from pyams_utils.testing import DummyRequest
     >>> from unittest.mock import patch
     >>> from http.client import HTTPConnection
 

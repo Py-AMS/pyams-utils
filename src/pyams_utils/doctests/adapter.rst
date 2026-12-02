@@ -13,7 +13,8 @@ constructor must accept as many arguments as defined into adapter's "required" p
 
 PyAMS_utils provides a small set of commonly used adapters:
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
 
     >>> from cornice import includeme as include_cornice

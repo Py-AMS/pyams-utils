@@ -6,7 +6,8 @@ PyAMS_utils cache module
 This module is used to provide a few helpers related to cache management ; the ICacheKey
 interface is used to get a cache key value for any object:
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
     >>> config.registry.settings['zodbconn.uri'] = 'memory://'
 

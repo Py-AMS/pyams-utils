@@ -7,7 +7,8 @@ Objects implementing ILocation interface need a custom hook on copy, to avoid co
 
 This test is copied from "zope.location" package, from which this hook is copied:
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
 
     >>> from cornice import includeme as include_cornice
