@@ -22,6 +22,14 @@ or to add custom "data" attributes to a given resource:
     >>> x1_img = fanstatic.ResourceWithData(library, 'a.img', data={'test-value': 'nested'}, depends=(x1_js,))
     >>> set_resource_file_existence_checking(True)
 
+Fanstatic libraries registry is initialized explicitly as an empty registry; this is required
+with Fanstatic < 1.7 on Python < 3.10, which fails when no installed package declares a
+"fanstatic.libraries" entry point:
+
+    >>> from fanstatic.registry import LibraryRegistry
+    >>> previous_registry = LibraryRegistry._instance
+    >>> LibraryRegistry._instance = LibraryRegistry()
+
 Let's try to create a custom WSGI application to test this resource:
 
     >>> def app(environ, start_response):
@@ -148,4 +156,5 @@ create an HTML email message. PyAMS provides an helper function for this:
     >>> inject_resources(request, config.registry, app)
     '<html><head><link rel="stylesheet" data-test-value="nested" type="text/css" href="http://localhost/fanstatic/foo/a.css" /></head><body></body></html>'
 
+    >>> LibraryRegistry._instance = previous_registry
     >>> tearDown()
