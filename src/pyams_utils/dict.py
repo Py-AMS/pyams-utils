@@ -17,7 +17,10 @@ dictionary; if given value argument is a boolean 'true' value, given dictionary'
 or updated, otherwise dictionary is left unchanged.
 """
 
+import string
 from html import escape
+
+from pyams_utils.data import snake_to_camel
 
 __docformat__ = 'restructuredtext'
 
@@ -108,8 +111,14 @@ def update_dict(input_dict: dict, key, value):
         input_dict[key] = value
 
 
-def merge_dict(source: dict, target: dict):
+def merge_dict(source: dict, target: dict, replace=False):
     """Deep merge of source mapping into target mapping
+
+    :param dict source: source mapping
+    :param dict target: target mapping
+    :param bool replace: if True, source mapping values will replace target mapping values; otherwise,
+        source mapping values will be replaced by target mapping values
+    :return: updated target mapping
 
     >>> from pyams_utils.dict import merge_dict
     >>> trg = {}
@@ -134,15 +143,26 @@ def merge_dict(source: dict, target: dict):
      'key 3': ['Value 4', 'Value 5'], 'key 4': {'Value 6'}}
     >>> sorted(merge_dict({'key 4': {'Value 7'}}, trg)['key 4'])
     ['Value 6', 'Value 7']
+
+    When replace is True, source mapping values will replace target mapping values; otherwise,
+    source mapping values will be replaced by target mapping values:
+    >>> merge_dict({'key 2': {'subkey 3': 'subvalue 4'}}, trg, replace=False)['key 2']
+    {'subkey 1': 'subvalue 2', 'subkey 2': 'subvalue 3', 'subkey 3': 'subvalue 4'}
+    >>> merge_dict({'key 2': {'subkey 3': 'subvalue 4'}}, trg, replace=True)['key 2']
+    {'subkey 3': 'subvalue 4'}
     """
     for key, value in source.items():
         if key in target:
-            if isinstance(target[key], (list, tuple)):
+            target_value = target[key]
+            if isinstance(target_value, (list, tuple)):
                 target[key] += source[key]
-            elif isinstance(target[key], set):
+            elif isinstance(target_value, set):
                 target[key] |= source[key]
-            elif isinstance(target[key], dict):
-                target[key].update(value)
+            elif isinstance(target_value, dict):
+                if replace:
+                    target[key] = value
+                else:
+                    target[key] = merge_dict(value, target[key], replace=replace)
             else:
                 target[key] = value
         else:
@@ -213,6 +233,32 @@ def escape_dict(value, in_place=False):
         else:
             result[key] = val
     return result
+
+
+def camel_dict(data):
+    """Convert a dictionary with snake_case keys to camelCase
+    
+    >>> from pyams_utils.dict import camel_dict
+
+    >>> camel_dict({'my_snake_case_string': 'value'})
+    {'mySnakeCaseString': 'value'}
+    >>> camel_dict({'^my_snake_case_string^': 'value'})
+    {'my_snake_case_string': 'value'}
+    """
+    if isinstance(data, dict):
+        new_dict = {}
+        keep_snake_case = data.get('@myams/keep_snake_case', False)
+        for key, value in data.items():
+            if key.startswith('^') and key.endswith('^'):
+                new_key = key[1:-1]
+            else:
+                new_key = snake_to_camel(key) if (not keep_snake_case) and key and key[0] in string.ascii_letters else key
+            new_dict[new_key] = value if keep_snake_case else camel_dict(value)
+        return new_dict
+    elif isinstance(data, list):
+        return [camel_dict(item) for item in data]
+    else:
+        return data
 
 
 def boolean_dict(input_dict: dict):
