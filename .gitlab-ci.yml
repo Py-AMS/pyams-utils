@@ -20,6 +20,21 @@ stages:
     - deploy
 
 # ---------------------------------------------------------------------------
+# Sonar server settings: these default values can be overridden by project or
+# group CI/CD variables, or when running a pipeline manually, to use another
+# Sonar server (SonarQube) instead of SonarCloud.
+# `SONAR_ORGANIZATION` is only required by SonarCloud: set it to an empty value
+# to not provide the `sonar.organization` property.
+# ---------------------------------------------------------------------------
+variables:
+    SONAR_HOST_URL:
+        value: "https://sonarcloud.io"
+        description: "Sonar server URL (default: https://sonarcloud.io)"
+    SONAR_ORGANIZATION:
+        value: "pyams"
+        description: "Sonar organization key (SonarCloud only; leave empty for other Sonar servers)"
+
+# ---------------------------------------------------------------------------
 # Python unit tests for the `pyams_utils` package, run on each supported
 # Python version (see `requires-python = ">=3.9"` in pyproject.toml).
 #
@@ -91,7 +106,6 @@ sonarcloud:
         entrypoint: [""]
     variables:
         SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
-        SONAR_HOST_URL: https://sonarcloud.io
         GIT_DEPTH: "0"
     cache:
         key: "${CI_JOB_NAME}"
@@ -103,7 +117,7 @@ sonarcloud:
         - job: test-python
           artifacts: true
     script:
-        - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.organization=pyams
+        - sonar-scanner -Dsonar.qualitygate.wait=true ${SONAR_ORGANIZATION:+-Dsonar.organization=$SONAR_ORGANIZATION}
     rules:
         - if: '$SONARCLOUD_DISABLED'
           when: never
