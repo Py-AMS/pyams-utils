@@ -2,6 +2,11 @@
 Changelog
 =========
 
+3.0.5
+-----
+ - added "pyams_utils" Fanstatic library, declared as "fanstatic.libraries" entry point,
+   to avoid Fanstatic errors on Python 3.9 when no other library is registered
+
 3.0.4
 -----
  - update Buildout and Gitlab-CI configuration

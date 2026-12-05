@@ -83,6 +83,9 @@ test = [
 [project.urls]
 Homepage = "https://pyams.readthedocs.io"
 
+[project.entry-points."fanstatic.libraries"]
+pyams_utils = "pyams_utils:resources_library"
+
 [tool.hatch.build.targets.wheel]
 sources = ["src"]
 packages = ["src/pyams_utils"]

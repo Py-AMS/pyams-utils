@@ -28,6 +28,10 @@ _ = TranslationStringFactory('pyams_utils')
 
 library = Library('pyams', '.')
 
+# Library of static resources, declared as "fanstatic.libraries" entry point: on Python < 3.10,
+# Fanstatic (1.6) fails if no installed distribution provides this entry points group
+resources_library = Library('pyams_utils', 'resources')
+
 
 def get_field_doc(self):
     """Try to get FieldProperty field docstring from field interface"""
